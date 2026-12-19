@@ -61,10 +61,17 @@ console.log('Transaction:', signature);
 ## Features
 
 ### 🧬 Soul Management
+
+The current client returns `null` for missing accounts and RPC errors. Account decoding is still a placeholder, so even an existing account currently returns `null`. Treat this as unavailable data, not proof that the account is absent.
+
 ```typescript
 // Get soul data
 const soul = await ghost.getSoul(soulAddress);
-console.log(soul.state); // 'ALIVE' | 'DEAD' | 'RESURRECTING'
+if (soul) {
+  console.log(soul.state);
+} else {
+  console.log('Soul data unavailable');
+}
 
 // Send heartbeat (proof of life)
 await ghost.sendHeartbeat(signer, soulAddress);
