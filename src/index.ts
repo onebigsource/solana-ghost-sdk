@@ -8,25 +8,25 @@
 
 // Types
 export {
-  Soul,
-  SoulState,
-  SoulTrait,
+  type Soul,
+  type SoulState,
+  type SoulTrait,
   SoulTraitSchema,
   SoulStateSchema,
-  ResurrectionRequest,
-  PossessionRequest,
-  LineageRecord,
-  MemorialEntry,
-  SoulRegistryAccount,
-  AfterlifeAccount,
-  LineageAccount,
-  MemorialAccount,
+  type ResurrectionRequest,
+  type PossessionRequest,
+  type LineageRecord,
+  type MemorialEntry,
+  type SoulRegistryAccount,
+  type AfterlifeAccount,
+  type LineageAccount,
+  type MemorialAccount,
 } from './types/soul.js';
 
 // Clients
 export {
   GhostProtocolClient,
-  GhostProtocolConfig,
+  type GhostProtocolConfig,
 } from './clients/GhostProtocolClient.js';
 
 // Version
