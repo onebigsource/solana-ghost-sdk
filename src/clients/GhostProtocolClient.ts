@@ -201,10 +201,9 @@ export class GhostProtocolClient {
       throw new Error('Soul not found');
     }
 
-    // Cost calculation: base cost * decay factor based on soul age
-    const baseCost = lamports(1000000n); // 0.001 SOL
-    const ageFactor = Math.max(0.1, 1 - (soul.resurrectionCount * 0.1));
-    
-    return BigInt(Math.floor(Number(baseCost) * ageFactor));
+    // Each resurrection removes one tenth of the base cost, down to 10%.
+    const baseCost = lamports(1_000_000n);
+    const tenths = Math.max(1, 10 - soul.resurrectionCount);
+    return (baseCost * BigInt(tenths)) / 10n;
   }
 }
