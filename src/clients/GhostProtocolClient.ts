@@ -153,7 +153,7 @@ export class GhostProtocolClient {
 
     const signedTransaction = await signTransactionMessageWithSigners(transactionMessage);
     const sendAndConfirm = sendAndConfirmTransactionFactory({ rpc: this.rpc });
-    await sendAndConfirm(signedTransaction, { commitment: this.config.commitmitment });
+    await sendAndConfirm(signedTransaction, { commitment: this.config.commitment });
 
     return getSignatureFromTransaction(signedTransaction);
   }
